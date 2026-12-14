@@ -4,7 +4,7 @@ import cv2
 from .core import clahe, histogram_equalization, median_filter
 
 MIN_TILE_SIDE = 32  # smaller tiles have too few pixels for a meaningful histogram
-DEFAULT_CLIP_LIMIT = 2.0
+DEFAULT_CLIP_LIMIT = 4.0
 
 
 def fit_tiles(shape, tiles):
