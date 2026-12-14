@@ -66,7 +66,8 @@ class App(ttk.Frame):
             heading(text)
             tk.Scale(panel, variable=variable, from_=low, to=high, resolution=step,
                      orient="horizontal", command=lambda _: self.schedule()).pack(fill="x")
-        ttk.Button(panel, text="Save result...", command=self.save_file).pack(fill="x", pady=(14, 0))
+        ttk.Button(panel, text="Compare all methods", command=self.compare_all).pack(fill="x", pady=(14, 0))
+        ttk.Button(panel, text="Save result...", command=self.save_file).pack(fill="x", pady=(6, 0))
 
     def _build_views(self):
         views = ttk.Frame(self)
@@ -127,6 +128,16 @@ class App(ttk.Frame):
         for name, image in (("Original", before), (self.method.get(), gray_of(self.result))):
             self._add_row(name, measure(image, before))
         self.status.set(f"{self.name}  |  {before.shape[1]} x {before.shape[0]} pixels")
+
+    def compare_all(self):
+        """Fill the table with every method, using the current parameters."""
+        before = gray_of(self.original)
+        self.table.delete(*self.table.get_children())
+        self._add_row("Original", measure(before, before))
+        for method in METHODS:
+            result = enhance(self.original, method, self.clip.get(),
+                             (self.tiles.get(),) * 2, self.median.get())
+            self._add_row(method, measure(gray_of(result), before))
 
     def _add_row(self, name, row):
         self.table.insert("", "end", values=[name] + [f"{row[key]:.2f}" for key, *_ in COLUMNS[1:]])
