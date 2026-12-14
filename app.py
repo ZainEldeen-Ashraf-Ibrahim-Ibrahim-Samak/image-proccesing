@@ -158,7 +158,7 @@ class App(ttk.Frame):
             return
         try:
             save_image(path, self.result)
-        except (ValueError, cv2.error) as error:
+        except ValueError as error:
             messagebox.showerror("Cannot save image", str(error))
             return
         self.status.set(f"Saved: {path}")
