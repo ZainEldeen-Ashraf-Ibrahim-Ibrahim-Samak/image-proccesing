@@ -6,7 +6,16 @@ from .core import clahe, histogram_equalization, median_filter
 METHODS = ("Histogram Equalization", "AHE (no clipping)", "CLAHE", "Median + CLAHE")
 
 
+MIN_TILE_SIDE = 32  # smaller tiles have too few pixels for a meaningful histogram
+
+
+def fit_tiles(shape, tiles):
+    """Reduce the tile grid so that every tile stays at least MIN_TILE_SIDE wide."""
+    return tuple(max(1, min(count, side // MIN_TILE_SIDE)) for count, side in zip(tiles, shape))
+
+
 def _apply(gray, method, clip_limit, tiles, median_size):
+    tiles = fit_tiles(gray.shape, tiles)
     if method == "Histogram Equalization":
         return histogram_equalization(gray)
     if method == "AHE (no clipping)":
