@@ -11,7 +11,7 @@ from PIL import Image, ImageTk
 
 from enhancement.io_utils import load_image, save_image
 from enhancement.metrics import measure
-from enhancement.pipeline import METHODS, enhance
+from enhancement.pipeline import DEFAULT_CLIP_LIMIT, METHODS, enhance
 from enhancement.samples import controlled_images, sample_images
 
 VIEW = 430  # side of each picture box in pixels
@@ -34,7 +34,7 @@ class App(ttk.Frame):
         self.samples.update({f"{name} (low contrast + noise)": noisy
                              for name, (_, noisy) in controlled_images().items()})
         self.method = tk.StringVar(value="Median + CLAHE")
-        self.clip = tk.DoubleVar(value=2.0)
+        self.clip = tk.DoubleVar(value=DEFAULT_CLIP_LIMIT)
         self.tiles = tk.IntVar(value=8)
         self.median = tk.IntVar(value=3)
         self.status = tk.StringVar()

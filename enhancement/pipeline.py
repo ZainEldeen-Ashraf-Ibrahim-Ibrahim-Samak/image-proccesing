@@ -4,6 +4,7 @@ import cv2
 from .core import clahe, histogram_equalization, median_filter
 
 MIN_TILE_SIDE = 32  # smaller tiles have too few pixels for a meaningful histogram
+DEFAULT_CLIP_LIMIT = 2.0
 
 
 def fit_tiles(shape, tiles):
@@ -27,7 +28,7 @@ def _apply(gray, method, clip_limit, tiles, median_size):
     return _METHODS[method](gray, clip_limit, fit_tiles(gray.shape, tiles), median_size)
 
 
-def enhance(image, method, clip_limit=2.0, tiles=(8, 8), median_size=3):
+def enhance(image, method, clip_limit=DEFAULT_CLIP_LIMIT, tiles=(8, 8), median_size=3):
     """Enhance a grayscale or BGR image. Colour images are changed in lightness only."""
     if image.ndim == 3:
         lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
