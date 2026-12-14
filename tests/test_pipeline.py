@@ -51,3 +51,11 @@ def test_entropy_limits(image, expected):
 def test_psnr_only_with_ground_truth(gray):
     assert "psnr" not in measure(gray, gray)
     assert "psnr" in measure(enhance(gray, "CLAHE"), gray, gray)
+
+
+# Regression: CLAHE with 8x8 tiles darkened small images (tiles of only 13x13 pixels).
+def test_small_image_keeps_its_brightness():
+    rng = np.random.default_rng(4)
+    small = np.clip(rng.normal(150, 8, size=(102, 102)), 0, 255).astype(np.uint8)
+    result = enhance(small, "CLAHE")
+    assert abs(float(result.mean()) - float(small.mean())) < 30

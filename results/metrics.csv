@@ -16,9 +16,9 @@ cells,CLAHE,6.158,24.956,8.528,2.173,16.151,,
 cells,Median + CLAHE,6.151,24.91,8.442,2.122,16.159,,
 retina_microaneurysms,Original,4.352,9.948,7.216,2.065,0.0,,
 retina_microaneurysms,Histogram Equalization,4.325,75.732,53.434,28.001,36.548,,
-retina_microaneurysms,AHE (no clipping),7.946,72.235,68.818,48.092,41.645,,
-retina_microaneurysms,CLAHE,6.212,20.011,16.282,5.546,69.323,,
-retina_microaneurysms,Median + CLAHE,6.106,18.872,14.835,4.338,67.125,,
+retina_microaneurysms,AHE (no clipping),7.884,72.045,62.277,36.137,38.648,,
+retina_microaneurysms,CLAHE,5.916,17.754,13.908,4.2,18.063,,
+retina_microaneurysms,Median + CLAHE,5.885,17.31,12.994,3.256,18.516,,
 controlled_camera,Original,6.107,28.89,14.828,2.765,0.0,13.834,0.472
 controlled_camera,Histogram Equalization,6.036,74.267,29.601,14.507,13.742,19.567,0.407
 controlled_camera,AHE (no clipping),7.973,69.641,60.521,54.019,18.567,9.905,0.223
