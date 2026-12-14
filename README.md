@@ -49,3 +49,7 @@ Controlled test (known clean image, then contrast reduced and noise added):
 | AHE (no clipping) | 0.39 | 37.9 | 0.22 | 54.0 |
 | CLAHE | 0.59 | 7.8 | 0.47 | 7.7 |
 | **Median + CLAHE** | **0.72** | **3.6** | **0.63** | **3.3** |
+
+## Arabic guide
+
+[دليل شرح المشروع والكود وطريقة التشغيل](docs/Project_Guide_AR.pdf)
